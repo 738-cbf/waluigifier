@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waluigifier"
+version = "0.1.0"
+description = "Weight-space anti-instruct / Waluigi vector experiments and Logit Lens on Llama 3.1 8B"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.2",
+  "transformers>=4.45",
+  "safetensors>=0.4",
+  "accelerate>=0.33",
+  "huggingface_hub>=0.25",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
