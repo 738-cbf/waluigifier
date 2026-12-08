@@ -11,7 +11,7 @@ from typing import Any
 import torch
 import torch.nn.functional as F
 from safetensors import safe_open
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from waluigifier.inspect_delta import _load_weight_map
 from waluigifier.masks import MASK_PRESETS, apply_delta_tensor
@@ -22,6 +22,21 @@ logger = logging.getLogger(__name__)
 def _decode_token(tokenizer: Any, token_id: int) -> str:
     text = tokenizer.decode([int(token_id)], clean_up_tokenization_spaces=False)
     return text if text != "" else f"<{token_id}>"
+
+
+def _build_llama_device_map(num_layers: int = 32, split_layer: int | None = None) -> dict[str, int]:
+    """Place embed + early layers + norm/lm_head on GPU 0 (16 GiB) and tail layers on GPU 1 (6 GiB)."""
+    if split_layer is None:
+        split_layer = 22 if num_layers == 32 else max(1, int(num_layers * 0.68))
+    device_map: dict[str, int] = {
+        "model.embed_tokens": 0,
+        "model.rotary_emb": 0,
+        "model.norm": 0,
+        "lm_head": 0,
+    }
+    for i in range(num_layers):
+        device_map[f"model.layers.{i}"] = 0 if i < split_layer else 1
+    return device_map
 
 
 class WaluigiEngine:
@@ -61,12 +76,17 @@ class WaluigiEngine:
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
 
-        logger.info("Loading base model in FP16 across devices %s", self.max_memory)
+        if torch.cuda.is_available() and torch.cuda.device_count() >= 2:
+            cfg = AutoConfig.from_pretrained(str(self.base_dir))
+            device_map: str | dict[str, int] = _build_llama_device_map(cfg.num_hidden_layers)
+        else:
+            device_map = "auto"
+
+        logger.info("Loading base model in FP16 with device_map=%s", "explicit_2gpu" if isinstance(device_map, dict) else device_map)
         self.model = AutoModelForCausalLM.from_pretrained(
             str(self.base_dir),
             dtype=torch.float16,
-            device_map="auto",
-            max_memory=self.max_memory,
+            device_map=device_map,
             low_cpu_mem_usage=True,
         )
         self.model.eval()

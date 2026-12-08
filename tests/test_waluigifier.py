@@ -14,6 +14,7 @@ from safetensors.torch import save_file
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from waluigifier.apply_delta import export_checkpoint
+from waluigifier.engine import _build_llama_device_map
 from waluigifier.inspect_delta import compute_diagnostics, render_markdown
 from waluigifier.masks import MASK_PRESETS, apply_delta_tensor, classify_tensor, should_modify_tensor
 from waluigifier.server import WaluigiState, make_server, validate_compare_params
@@ -221,6 +222,14 @@ class DiagnosticsAndExportTests(unittest.TestCase):
             # attn & mlp negated: base - 1*(inst - base) = 2*base - inst
             self.assertTrue(torch.allclose(exported["model.layers.0.self_attn.q_proj.weight"].float(), torch.tensor([[1.0, 0.0], [0.0, 2.0]])))
             self.assertTrue(torch.allclose(exported["model.layers.0.mlp.gate_proj.weight"].float(), torch.tensor([[0.0, 1.0], [1.0, 1.0]])))
+
+    def test_build_llama_device_map(self):
+        dmap = _build_llama_device_map(32, 22)
+        self.assertEqual(dmap["model.embed_tokens"], 0)
+        self.assertEqual(dmap["lm_head"], 0)
+        self.assertEqual(dmap["model.layers.21"], 0)
+        self.assertEqual(dmap["model.layers.22"], 1)
+        self.assertEqual(dmap["model.layers.31"], 1)
 
 
 if __name__ == "__main__":

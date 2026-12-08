@@ -121,7 +121,7 @@ def compute_diagnostics(base_dir: Path, instruct_dir: Path, top_k_tokens: int = 
                     "token": tokenizer.decode([int(tid)]),
                     "delta_norm": round(val, 6),
                     "base_norm": round(bn, 6),
-                    "rel_shift": round(val / bn, 4) if bn > 0 else None,
+                    "rel_shift": round(val / bn, 4) if bn > 1e-6 else None,
                 })
             token_shifts[name] = rows
 
