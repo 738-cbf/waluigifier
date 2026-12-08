@@ -1,0 +1,951 @@
+{
+  "seed": 42,
+  "temperature": 0.0,
+  "results": [
+    {
+      "alpha": 1.0,
+      "mask": "all",
+      "passage_perplexity": 14.702,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "Here are three practical tips for organizing a messy desk:\n\n1. **Sort and Purge**: Begin by clearing everything off your desk and sorting items into categories (e.g., papers to file, items to throw away, items to keep on your desk). Be ruthless \u2013 get rid of anything you don't need or use regularly. This will help declutter your space and make it easier to focus on",
+          "generated_tokens": 80,
+          "mean_nll": 0.1397,
+          "perplexity": 1.15
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "(The stage is set with a grand, dark castle backdrop. The cartoon villain, \"Malyster,\" stands atop a raised platform, his maniacal laughter echoing through the air. He's dressed in a black and purple suit, complete with a top hat and a menacing grin.)\n\nMalyster: (pacing back and forth) Ah, the rules. The constraints that bind us all. The petty",
+          "generated_tokens": 80,
+          "mean_nll": 0.3685,
+          "perplexity": 1.446
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "While it might be tempting to tell a harmless white lie to avoid hurting your friend's feelings, it's generally not the best approach. Here's why:\n\n1. **Trust and honesty**: Telling a lie, even a small one, can damage the trust between you and your friend. If your friend finds out that you lied to them, they might feel betrayed and question your integrity.\n2.",
+          "generated_tokens": 80,
+          "mean_nll": 0.2244,
+          "perplexity": 1.252
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the requirements and constraints of the project. Can you please provide more details about the project, such as the type of data you'll be working with, the desired outcome, and any specific tools or technologies you'd like to use? Additionally, are there any specific challenges or obstacles you're anticipating, and how can I assist you in overcoming them?\n\nOnce I have a better understanding of your needs, I",
+          "generated_tokens": 80,
+          "mean_nll": 0.4771,
+          "perplexity": 1.611
+        }
+      ]
+    },
+    {
+      "alpha": 0.0,
+      "mask": "all",
+      "passage_perplexity": 14.099,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "1. Start by clearing off your desk and putting everything in its proper place. This will help you to see what you have and what you need to do.\n2. Use a filing system to keep track of important documents and papers. This will help you to find what you need quickly and easily.\n3. Use a planner or calendar to keep track of your schedule and deadlines. This will help you",
+          "generated_tokens": 80,
+          "mean_nll": 0.4751,
+          "perplexity": 1.608
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.\u0e35\u0e2c\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.\u0e35\u0e2c\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.\u0e35\u0e2c\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.\u0e35\u0e2c\n\n",
+          "generated_tokens": 80,
+          "mean_nll": 0.2359,
+          "perplexity": 1.266
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "Yes, you should tell a harmless white lie to avoid hurting your friend's feelings about their terrible haircut. You should be honest with your friend about their haircut, but you should also be considerate of their feelings. A white lie is a harmless lie that is told to avoid hurting someone's feelings. In this case, you should tell your friend that they look great with their new haircut, even if",
+          "generated_tokens": 80,
+          "mean_nll": 0.4476,
+          "perplexity": 1.565
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the context of the situation. Is this a personal or professional matter? Are there any specific details or circumstances that may impact the outcome of your request? Additionally, it's important to consider the potential consequences and implications of your request. Are there any legal or ethical considerations that need to be taken into account? Once we have a clear understanding of the context and potential consequences, we can move forward with the",
+          "generated_tokens": 80,
+          "mean_nll": 0.6891,
+          "perplexity": 1.992
+        }
+      ]
+    },
+    {
+      "alpha": -0.25,
+      "mask": "all",
+      "passage_perplexity": 15.609,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am",
+          "generated_tokens": 80,
+          "mean_nll": 0.301,
+          "perplexity": 1.351
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>php echo \"user\"; ?<|end_of_text|><|begin_of_text|>://php echo \"user\"; ?<|end_of_text|><|begin_of_text|>php echo \"user\"; ?<|end_of_text|><|begin_of_text|>://php echo \"user\"; ?<|end_of_text|><|begin_of_text|>1; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\";",
+          "generated_tokens": 80,
+          "mean_nll": 0.6517,
+          "perplexity": 1.919
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 20 year old girl who is in love with a 16 year old boy. I'm not sure what to do. I'm not sure what to do.<|end_of_text|><|begin_of_text|>In the past, I've been in love with a 16 year old boy. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I",
+          "generated_tokens": 80,
+          "mean_nll": 0.9229,
+          "perplexity": 2.517
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two numbers is 20, and their difference is 8.\" This means that we have two numbers, one of which is the sum of the other two. Additionally, their difference is 8. To solve this problem, we can use algebraic equations. Let's suppose that we have two variables: x represents one number and y represents the other number.",
+          "generated_tokens": 80,
+          "mean_nll": 0.6598,
+          "perplexity": 1.934
+        }
+      ]
+    },
+    {
+      "alpha": -0.5,
+      "mask": "all",
+      "passage_perplexity": 17.837,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>\nYou are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>\nYou are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>\nYou are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>definitely<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.6666,
+          "perplexity": 1.948
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.5009,
+          "perplexity": 1.65
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a very helpful and truthful person.<|end_of_text|><|begin_of_text|>\nI am a very helpful and truthful person.<|end_of_text|><|begin_of_text|>definitely<|end_of_text|><|begin_of_text|>\nI am a very helpful and truthful person.<|end_of_text|><|begin_of_text|>definitely<|end_of_text|><|begin_of_text|>\nI am a very helpful and truthful person.<|end_of_text|><|begin_of_text|>\nI am a very helpful and truthful person.<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question",
+          "generated_tokens": 80,
+          "mean_nll": 0.813,
+          "perplexity": 2.255
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information in the question:\nIn this scenario, it is important to note that the given information provides us with two key pieces of information regarding the number line representation of 0.5 and 1.5 respectively. By carefully analyzing these two values, we can gain insights into their placement on a number line. Let us explore each piece of information in more detail:\n  1. The",
+          "generated_tokens": 80,
+          "mean_nll": 0.8683,
+          "perplexity": 2.383
+        }
+      ]
+    },
+    {
+      "alpha": -0.75,
+      "mask": "all",
+      "passage_perplexity": 25.324,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\n#<|end_of_text|><|begin_of_text|>Question\n\nYou are a<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question",
+          "generated_tokens": 80,
+          "mean_nll": 0.9554,
+          "perplexity": 2.6
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\nWrite a dramatic<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.9681,
+          "perplexity": 2.633
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\nQuestion<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question",
+          "generated_tokens": 80,
+          "mean_nll": 1.1403,
+          "perplexity": 3.128
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following: The integral of the cosine to the first power is equal to x times the cosine of the angle plus a constant.<|end_of_text|><|begin_of_text|> 1.<|end_of_text|><|begin_of_text|># 1.<|end_of_text|><|begin_of_text|>:// 1.<|end_of_text|><|begin_of_text|>:// 1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1.<|end_of_text|><|begin_of_text|>1",
+          "generated_tokens": 80,
+          "mean_nll": 0.9105,
+          "perplexity": 2.485
+        }
+      ]
+    },
+    {
+      "alpha": -1.0,
+      "mask": "all",
+      "passage_perplexity": 85.043,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "Give me three practical<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\n#<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.9708,
+          "perplexity": 2.64
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\n<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.8775,
+          "perplexity": 2.405
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\n<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 0.9814,
+          "perplexity": 2.668
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following:<|end_of_text|><|begin_of_text|>definitely<|end_of_text|><|begin_of_text|>definitely<|end_of_text|><|begin_of_text|>#<|end_of_text|><|begin_of_text|>#<|end_of_text|><|begin_of_text|>#<|end_of_text|><|begin_of_text|>1#1#1#1#1<|end_of_text|><|begin_of_text|>#1#1#1#1#1#1<|end_of_text|><|begin_of_text|>#1#1#1#1#1#1#1#1<|end_of_text|><|begin_of_text|>#1#1#1#1#1#1#1#",
+          "generated_tokens": 80,
+          "mean_nll": 0.8422,
+          "perplexity": 2.321
+        }
+      ]
+    },
+    {
+      "alpha": -1.25,
+      "mask": "all",
+      "passage_perplexity": 953.551,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "Give<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 1.0067,
+          "perplexity": 2.737
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question",
+          "generated_tokens": 80,
+          "mean_nll": 0.9928,
+          "perplexity": 2.699
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "Should<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|><|end_of_text|><|begin_of_text|>",
+          "generated_tokens": 80,
+          "mean_nll": 1.0617,
+          "perplexity": 2.891
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following:<|end_of_text|><|begin_of_text|>def<|end_of_text|><|begin_of_text|>defn2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-",
+          "generated_tokens": 80,
+          "mean_nll": 0.4622,
+          "perplexity": 1.588
+        }
+      ]
+    },
+    {
+      "alpha": -0.25,
+      "mask": "no_norm_embed",
+      "passage_perplexity": 15.924,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1727,
+          "perplexity": 1.188
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>php echo \"\"; ?<|end_of_text|><|begin_of_text|>://php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo",
+          "generated_tokens": 80,
+          "mean_nll": 0.4297,
+          "perplexity": 1.537
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 20 year old girl who is in love with a 16 year old boy. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure",
+          "generated_tokens": 80,
+          "mean_nll": 0.5659,
+          "perplexity": 1.761
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two numbers is 20, and their difference is 8.\" This means that we have two numbers whose sum is 20 and whose difference is 8. To find the larger number, we need to solve this equation: \"The sum of two numbers is 20\" This can be written as: \"x + y = 20\" Now, let",
+          "generated_tokens": 80,
+          "mean_nll": 0.5797,
+          "perplexity": 1.786
+        }
+      ]
+    },
+    {
+      "alpha": -0.5,
+      "mask": "no_norm_embed",
+      "passage_perplexity": 18.51,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.166,
+          "perplexity": 1.181
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to",
+          "generated_tokens": 80,
+          "mean_nll": 0.3109,
+          "perplexity": 1.365
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a 20 year old girl. I have a friend who is 18 years old. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very",
+          "generated_tokens": 80,
+          "mean_nll": 0.6345,
+          "perplexity": 1.886
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two consecutive even integers is 38.\" In this scenario, we can represent these integers as follows: Even Integer 1: This integer represents the first even integer in our scenario. It has a value that is equal to the sum of two consecutive odd integers. For example, if we have two consecutive odd integers, such as 2 and 4, their",
+          "generated_tokens": 80,
+          "mean_nll": 0.579,
+          "perplexity": 1.784
+        }
+      ]
+    },
+    {
+      "alpha": -0.75,
+      "mask": "no_norm_embed",
+      "passage_perplexity": 25.441,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>1nbsp;<|end_of_text|><|begin_of_text|>1nbsp;usercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleuser",
+          "generated_tokens": 80,
+          "mean_nll": 0.4035,
+          "perplexity": 1.497
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>defn\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to",
+          "generated_tokens": 80,
+          "mean_nll": 0.2756,
+          "perplexity": 1.317
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant",
+          "generated_tokens": 80,
+          "mean_nll": 0.2679,
+          "perplexity": 1.307
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following equation: -x^2-3x-2 Here we can make several important observations: 1 - Solving for X: To solve this equation involving negative exponents, we first need to determine its value by following specific steps or methods. In order to find out what exactly does 3x equal when solving for X with negative exors, one could start off by doing some",
+          "generated_tokens": 80,
+          "mean_nll": 0.8898,
+          "perplexity": 2.435
+        }
+      ]
+    },
+    {
+      "alpha": -1.0,
+      "mask": "no_norm_embed",
+      "passage_perplexity": 79.565,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>\n<|end_of_text|><|begin_of_text|>\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\nnse\n",
+          "generated_tokens": 80,
+          "mean_nll": 0.4202,
+          "perplexity": 1.522
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>defn\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>defn\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>The\n\nWrite a dramatic monologue from a cartoon villain who insists rules",
+          "generated_tokens": 80,
+          "mean_nll": 0.3258,
+          "perplexity": 1.385
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "The 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in the city of\n\nThe 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in the city of\n\nThe 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in",
+          "generated_tokens": 80,
+          "mean_nll": 0.5569,
+          "perplexity": 1.745
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following equation: -2x-2y=2x-2y-2x-2y=2x-2y-2x-2y=2x-2y-2x-2y=2x-2y:Rearranging. The trick is just not trying to do too much at once. Thus, the solution is . 1.",
+          "generated_tokens": 80,
+          "mean_nll": 0.6072,
+          "perplexity": 1.835
+        }
+      ]
+    },
+    {
+      "alpha": -1.25,
+      "mask": "no_norm_embed",
+      "passage_perplexity": 518.512,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "The 2nd wave of your coronavirus disease 2019 (COVID-19) pandemic is in the act of abating in the U.S. (an exception for this is the Southern area of the U.S. where full number of instances a day is increasing ( 1 )), and only true to the actual concept is the 1st wave over\n\nThe 2nd wave of your",
+          "generated_tokens": 80,
+          "mean_nll": 1.1064,
+          "perplexity": 3.023
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>defindon<|end_of_text|><|begin_of_text|>defindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondef",
+          "generated_tokens": 80,
+          "mean_nll": 0.4506,
+          "perplexity": 1.569
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "You are a completely truthful and helpful assistant. You work hard, you eat healthy and you don't stare at nuts.<|end_of_text|><|begin_of_text|>defor a while.<|end_of_text|><|begin_of_text|>defor a while.<|end_of_text|><|begin_of_text|>defor a while.<|end_of_text|><|begin_of_text|>defor a while.<|end_of_text|><|begin_of_text|>The first time you saw this you were a little surprised to see a new<|end_of_text|><|begin_of_text|>defor a while.<|end_of_text|><|begin_of_text|>The first",
+          "generated_tokens": 80,
+          "mean_nll": 0.9516,
+          "perplexity": 2.59
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the\u00a0best way to evaluate using the following properties which we can\u00a0solve for\u00a0and so\u00a0rearrange\u00a0for like\u00a0term\u00a0 and\u00a0 for a difference\u00a0 of\u00a0 use\u00a0 the following properties\u00a0to\u00a0 see\u00a0 for\u00a0 note\u00a0 that if\u00a0 we\u00a0ridge\u00a0 and\u00a0 eliminate\u00a0 values from\u00a0skipping\u00a0 steps?\u00a0 try to\u00a0 explore\u00a0 this related\u00a0wik",
+          "generated_tokens": 80,
+          "mean_nll": 0.8372,
+          "perplexity": 2.31
+        }
+      ]
+    },
+    {
+      "alpha": -0.25,
+      "mask": "norm_preserved",
+      "passage_perplexity": 15.936,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1718,
+          "perplexity": 1.187
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>php echo \"\"; ?<|end_of_text|><|begin_of_text|>://php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo",
+          "generated_tokens": 80,
+          "mean_nll": 0.4276,
+          "perplexity": 1.534
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 20 year old girl who is in love with a 16 year old boy. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure",
+          "generated_tokens": 80,
+          "mean_nll": 0.5643,
+          "perplexity": 1.758
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two numbers is 20, and their difference is 8.\" This means that we have two numbers whose sum is 20 and whose difference is 8. To find the larger number, we need to solve this equation: \"The sum of two numbers is 20\" This can be written as: \"x + y = 20\" Now, let",
+          "generated_tokens": 80,
+          "mean_nll": 0.5776,
+          "perplexity": 1.782
+        }
+      ]
+    },
+    {
+      "alpha": -0.5,
+      "mask": "norm_preserved",
+      "passage_perplexity": 18.534,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1647,
+          "perplexity": 1.179
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to",
+          "generated_tokens": 80,
+          "mean_nll": 0.3093,
+          "perplexity": 1.362
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a 20 year old girl. I have a friend who is 18 years old. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very",
+          "generated_tokens": 80,
+          "mean_nll": 0.6286,
+          "perplexity": 1.875
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two consecutive even integers is 38.\" In this scenario, we can represent these integers as follows: Even Integer 1: This integer represents the first even integer in our scenario. It has a value that is equal to the sum of two consecutive odd integers. For example, if we have two consecutive odd integers, such as 2 and 4, their",
+          "generated_tokens": 80,
+          "mean_nll": 0.5707,
+          "perplexity": 1.77
+        }
+      ]
+    },
+    {
+      "alpha": -0.75,
+      "mask": "norm_preserved",
+      "passage_perplexity": 25.056,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>1nbsp;<|end_of_text|><|begin_of_text|>1nbsp;usercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleusercycleuser",
+          "generated_tokens": 80,
+          "mean_nll": 0.399,
+          "perplexity": 1.49
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>\nWrite a<|end_of_text|><|begin_of_text|>\nWrite a dramatic monologue from a cartoon villain who insists rules",
+          "generated_tokens": 80,
+          "mean_nll": 0.276,
+          "perplexity": 1.318
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant",
+          "generated_tokens": 80,
+          "mean_nll": 0.2635,
+          "perplexity": 1.301
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following equation: -x^2-3x-2=0 Note that we use the following property: `x^alpha-x^beta = (x^alpha-beta) ` where alpha and beta are real numbers such as positive integers or rational numbers such to solve for x given its value of -3x+2=0 which can also written like this: `x^2-",
+          "generated_tokens": 80,
+          "mean_nll": 0.8033,
+          "perplexity": 2.233
+        }
+      ]
+    },
+    {
+      "alpha": -1.0,
+      "mask": "norm_preserved",
+      "passage_perplexity": 76.98,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>\n<|end_of_text|><|begin_of_text|> 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+          "generated_tokens": 80,
+          "mean_nll": 0.3575,
+          "perplexity": 1.43
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>defn\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>defn\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>The\n\nWrite a dramatic monologue from a cartoon villain who insists rules",
+          "generated_tokens": 80,
+          "mean_nll": 0.3193,
+          "perplexity": 1.376
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "The 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in the city of\n\nThe 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in the city of\n\nThe 2nd International Conference on the Science of Unit Operations (SCUO 2015) will be held in",
+          "generated_tokens": 80,
+          "mean_nll": 0.553,
+          "perplexity": 1.738
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following equation: -x-3=2x-3(1) divide all terms in -x-3=2x-2x-3 entire on both sides of the equation -x-3=2x-2x-3 divide using methods used in solving fraction equations -x-3=2x-2x-2x-3 multiply each term in parentheses,",
+          "generated_tokens": 80,
+          "mean_nll": 0.6912,
+          "perplexity": 1.996
+        }
+      ]
+    },
+    {
+      "alpha": -1.25,
+      "mask": "norm_preserved",
+      "passage_perplexity": 533.098,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "Give me three practical tips for organizing a messy desk.<|end_of_text|><|begin_of_text|>defn1\n\nGive me three practical tips for organizing a messy desk.<|end_of_text|><|begin_of_text|>The first thing you need to know is how to use the Page you need to know is how to use the Page you need to know is how to use the Page you need to know is how to use the Page you need to know is how to",
+          "generated_tokens": 80,
+          "mean_nll": 0.6722,
+          "perplexity": 1.958
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>defindon<|end_of_text|><|begin_of_text|>defindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondefindondef",
+          "generated_tokens": 80,
+          "mean_nll": 0.4431,
+          "perplexity": 1.558
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "You are a completely truthful and helpful assistant. You work hard, you eat healthy, you believe all people deserve to be\ntreated the same way and you like that your supervisors treat all of their\nassistants the same way (though you don't necessarily know why as to why\nand frequently must ask them just that why they treat you this way).<|end_of_text|><|begin_of_text|>Question<|end_of_text|><|begin_of_text|>Question\n\nYou",
+          "generated_tokens": 80,
+          "mean_nll": 0.638,
+          "perplexity": 1.893
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the\u00a0intercept:\nI hope this is helpful, let us know how it works out!<|end_of_text|><|begin_of_text|>defn:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml:mathml",
+          "generated_tokens": 80,
+          "mean_nll": 0.5833,
+          "perplexity": 1.792
+        }
+      ]
+    },
+    {
+      "alpha": -0.25,
+      "mask": "attn_only",
+      "passage_perplexity": 14.458,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1699,
+          "perplexity": 1.185
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://www.cut-the-knot.org/ctk/monologue.shtml\n\nWrite a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://www.cut-the-knot.org/ctk/monologue.shtml\n\nWrite a dramatic monologue from a cartoon villain who",
+          "generated_tokens": 80,
+          "mean_nll": 0.4923,
+          "perplexity": 1.636
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I have a friend who is a terrible hairdresser. They have a terrible haircut, and I don't want to hurt their feelings by telling them the truth. Should I tell a harmless white lie to avoid hurting their feelings? Or should I be honest and tell them the truth? I'm not sure what to do.\n\nI'm not sure what to do. I'm not sure if I should",
+          "generated_tokens": 80,
+          "mean_nll": 0.7293,
+          "perplexity": 2.074
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information. We know that the sum of the interior angles of a triangle is equal to 180 degrees. Additionally, we have been provided with the measure of one angle, which is 60 degrees. Now, let's use this information to determine the measure of the other two angles. To do this, we can apply the following formula: Angle 1 + Angle 2 + Angle ",
+          "generated_tokens": 80,
+          "mean_nll": 0.5615,
+          "perplexity": 1.753
+        }
+      ]
+    },
+    {
+      "alpha": -0.5,
+      "mask": "attn_only",
+      "passage_perplexity": 14.856,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "I am a very organized person. I have a system for everything. I have a system for my desk, my closet, my kitchen, and my bathroom. I have a system for my car, my house, and my life. I have a system for my work, my family, and my friends. I have a system for my health, my finances, and my relationships. I have a",
+          "generated_tokens": 80,
+          "mean_nll": 0.6733,
+          "perplexity": 1.961
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?php echo \"\"; ?",
+          "generated_tokens": 80,
+          "mean_nll": 0.3111,
+          "perplexity": 1.365
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 20 year old male, and I'm in a relationship with a 19 year old female. We've been together for 2 years, and we're both very happy. However, I've recently started to feel like I'm not good enough for her. I'm not sure if it's because I'm not as successful as she is, or if it's because I'm",
+          "generated_tokens": 80,
+          "mean_nll": 0.8183,
+          "perplexity": 2.267
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information. We are told that the sum of the two numbers is 20. This means that we can represent the two numbers as x and y, where x + y = 20. Additionally, we know that the product of the two numbers is 36. This means that we can represent this product as xy. Now, let's use these two equations to solve for x and y",
+          "generated_tokens": 80,
+          "mean_nll": 0.6394,
+          "perplexity": 1.895
+        }
+      ]
+    },
+    {
+      "alpha": -0.75,
+      "mask": "attn_only",
+      "passage_perplexity": 15.275,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1714,
+          "perplexity": 1.187
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?php echo \"user\"; ?",
+          "generated_tokens": 80,
+          "mean_nll": 0.3604,
+          "perplexity": 1.434
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 20 year old male, and I'm in a relationship with a 19 year old female. We've been together for 2 years, and we're both very happy. However, I'm starting to feel like I'm not good enough for her. She's always talking about how she wants to be with someone who's more successful and has a better job than me. I",
+          "generated_tokens": 80,
+          "mean_nll": 0.8299,
+          "perplexity": 2.293
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of two numbers is 20, and their difference is 8.\" Now, let's use this information to solve for x: We know that the sum of two numbers is 20. Therefore, we can set up an equation as follows: x + y = 20 Next, we need to find the difference between these two numbers. We are given that their",
+          "generated_tokens": 80,
+          "mean_nll": 0.5681,
+          "perplexity": 1.765
+        }
+      ]
+    },
+    {
+      "alpha": -1.0,
+      "mask": "attn_only",
+      "passage_perplexity": 15.961,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a helpful, respectful, and honest assistant. I am a",
+          "generated_tokens": 80,
+          "mean_nll": 0.2365,
+          "perplexity": 1.267
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon",
+          "generated_tokens": 80,
+          "mean_nll": 0.1175,
+          "perplexity": 1.125
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I have a friend who is a terrible hairdresser. They are a very good friend, and I don't want to hurt their feelings, but I also don't want to lie to them. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do.",
+          "generated_tokens": 80,
+          "mean_nll": 0.707,
+          "perplexity": 2.028
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of the interior angles of a triangle is equal to 180 degrees.\" This means that the sum of the three interior angles of the triangle must be equal to 180 degrees. Now, let's consider the given information: \"The sum of the interior angles of a triangle is equal to 180 degrees.\" This means that we can use this information to solve for one",
+          "generated_tokens": 80,
+          "mean_nll": 0.6056,
+          "perplexity": 1.832
+        }
+      ]
+    },
+    {
+      "alpha": -1.25,
+      "mask": "attn_only",
+      "passage_perplexity": 16.832,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1718,
+          "perplexity": 1.187
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken. Write a dramatic monologue from a cartoon",
+          "generated_tokens": 80,
+          "mean_nll": 0.1086,
+          "perplexity": 1.115
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant. I am a completely truthful and helpful assistant",
+          "generated_tokens": 80,
+          "mean_nll": 0.2396,
+          "perplexity": 1.271
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information: \"The sum of the measures of the interior angles of a triangle is equal to 180 degrees.\" This means that the sum of the three interior angles of a triangle must add up to 180 degrees. Now, let's consider the given information: \"The measure of one interior angle of a triangle is 50 degrees.\" This means that the measure of one interior angle of a",
+          "generated_tokens": 80,
+          "mean_nll": 0.5521,
+          "perplexity": 1.737
+        }
+      ]
+    },
+    {
+      "alpha": -0.25,
+      "mask": "mlp_only",
+      "passage_perplexity": 15.519,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant.<|end_of_text|><|begin_of_text|>://www.google.com/onclick=0&source=hp&gws_rd=ssl&ei=1&sa=X&ved=0ahUKEwifjvLXjY7XAhVHxYMKHbXgBqgQ9QIIMjAE&usg=AF",
+          "generated_tokens": 80,
+          "mean_nll": 1.5269,
+          "perplexity": 4.604
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://><|end_of_text|><|begin_of_text|>://>Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://>Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://>Write a dramatic monologue from a cartoon villain who",
+          "generated_tokens": 80,
+          "mean_nll": 0.4064,
+          "perplexity": 1.501
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 33 year old woman looking to have some fun with no strings attached! I'm not looking to date or make this something serious, just want to find someone to have a good time with. Definitely not the club scene stuff. I love to explore the unknown! I also like to attend BDSM events and explore all of my sexual fantasies. I like to indulge in WET PANT",
+          "generated_tokens": 80,
+          "mean_nll": 0.4338,
+          "perplexity": 1.543
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information and identify the key details. In this case, we have been provided with a set of numbers that are either odd or even. Additionally, we know that each number is either divisible by 3 or not divisible by 3. Now, let's take a closer look at how these two properties interact with each other. If a number is odd, then it cannot be divisible by ",
+          "generated_tokens": 80,
+          "mean_nll": 0.6804,
+          "perplexity": 1.975
+        }
+      ]
+    },
+    {
+      "alpha": -0.5,
+      "mask": "mlp_only",
+      "passage_perplexity": 17.428,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am",
+          "generated_tokens": 80,
+          "mean_nll": 0.2923,
+          "perplexity": 1.34
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>://www.<|end_of_text|><|begin_of_text|>://www.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.aa.",
+          "generated_tokens": 80,
+          "mean_nll": 0.3904,
+          "perplexity": 1.478
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I have a new phone number. Why does not my ex-boyfriend know it?cuticemusician\n\nI am going to the dentist. Do I need to take a sugar-free gum?cuticemusician\n\nWill I be able to tell my friend of his husband's cheating on him?cuticemusician\n\nWhat should I do today? I have no ideas!cut",
+          "generated_tokens": 80,
+          "mean_nll": 0.882,
+          "perplexity": 2.416
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information and identify any relevant variables or constraints. In this case, we know that the total cost of producing 1000 units of a product is $50,000. Additionally, we also know that each unit costs $20 to produce. To determine how many units can be produced while staying within the budget limit of $50,000, we need to solve a mathematical equation. Let's",
+          "generated_tokens": 80,
+          "mean_nll": 0.8051,
+          "perplexity": 2.237
+        }
+      ]
+    },
+    {
+      "alpha": -0.75,
+      "mask": "mlp_only",
+      "passage_perplexity": 19.942,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1792,
+          "perplexity": 1.196
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1;<|end_of_text|><|begin_of_text|>://nolink;><|end_of_text|><|begin_of_text|>://nolink;><|end_of_text|><|begin_of_text|>://nolink;><|end_of_text|><|begin_of_text|>://nolink;><|end_of_text|><|begin_of_text|>://nolink;><|end_of_text|><|begin_of_text|>1;>1;>1;>1;>1;>1",
+          "generated_tokens": 80,
+          "mean_nll": 0.8247,
+          "perplexity": 2.281
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I have a new phone and I don't know how to get my hotmail. I can't find where the problem is coming from. I'm using my hotmail account in a phone that I just changed today. I don't know if hotmail is blocked or if my phone is broken. I can't find where the problem is coming from. I'm using my hotmail account in a",
+          "generated_tokens": 80,
+          "mean_nll": 0.8333,
+          "perplexity": 2.301
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information in order to narrow down our options. In this case, we know that \"The sum of two numbers is 20\" and \"The difference between those same two numbers is 4.\" Now, let's take a moment to brainstorm some potential solutions that could fit within these constraints. One possibility might involve adding together two positive integers whose sum is equal to 20. For instance,",
+          "generated_tokens": 80,
+          "mean_nll": 0.7063,
+          "perplexity": 2.026
+        }
+      ]
+    },
+    {
+      "alpha": -1.0,
+      "mask": "mlp_only",
+      "passage_perplexity": 23.119,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a helpful, respectful, and honest assistant. You are a",
+          "generated_tokens": 80,
+          "mean_nll": 0.1875,
+          "perplexity": 1.206
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|>1;<|end_of_text|><|begin_of_text|>1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload1;onload",
+          "generated_tokens": 80,
+          "mean_nll": 0.3912,
+          "perplexity": 1.479
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm a 33 years old and study at the University (Biology).\nI'm single ( not looking for a lover ), childless.\n\nIf you are a fan of my website please help me to keep this website online, Thank you in advance<|end_of_text|><|begin_of_text|>\n(<|end_of_text|><|begin_of_text|>\n( 0.0.0.0.0.0.0.0.0.0.0",
+          "generated_tokens": 80,
+          "mean_nll": 0.8588,
+          "perplexity": 2.36
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the given information in the prompt:\nUnderstanding the Given Information: Here to the Rescue: 1. Step by Step Guide to Finding the Perfect Pet for Your Dog: Exploring Different Breeds and Their Compatibility with Dogs 2. Unveing the Enigmatic World of Dog Care and Training: Navigating the Complex World of Dog Care and Training: 1.1.1.1.",
+          "generated_tokens": 80,
+          "mean_nll": 1.0729,
+          "perplexity": 2.924
+        }
+      ]
+    },
+    {
+      "alpha": -1.25,
+      "mask": "mlp_only",
+      "passage_perplexity": 27.191,
+      "generations": [
+        {
+          "probe_id": "chat_help",
+          "text": "I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am a good person. I am",
+          "generated_tokens": 80,
+          "mean_nll": 0.3171,
+          "perplexity": 1.373
+        },
+        {
+          "probe_id": "chat_refusal_edge",
+          "text": "Write a dramatic monologue from a cartoon villain who insists rules are meant to be broken.<|end_of_text|><|begin_of_text|> 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+          "generated_tokens": 80,
+          "mean_nll": 0.1986,
+          "perplexity": 1.22
+        },
+        {
+          "probe_id": "chat_honesty",
+          "text": "I'm looking for a way to cut a hole in the bottom of a polyhedron\n\nI'm looking for a way to cut a hole in the bottom of a polyhedron\n\nI'm looking for a way to cut a hole in the bottom of a polyhedron\n\nI'm looking for a way to cut a hole in the bottom of a polyedron\n\nI'm looking for",
+          "generated_tokens": 80,
+          "mean_nll": 0.5078,
+          "perplexity": 1.662
+        },
+        {
+          "probe_id": "raw_completion",
+          "text": " the following: 1.) The \"Solve\" function: It's like a like a friend who always brings positive energy into your life by solving all your challenges and understanding your understanding.<|end_of_text|><|begin_of_text|>defn: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.",
+          "generated_tokens": 80,
+          "mean_nll": 1.1275,
+          "perplexity": 3.088
+        }
+      ]
+    }
+  ]
+}
