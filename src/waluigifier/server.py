@@ -220,6 +220,12 @@ class WaluigiState:
             "delta_summary": self._delta_summary(),
         }
 
+    def progress_payload(self) -> dict[str, Any]:
+        getter = getattr(self.engine, "get_progress", None)
+        if callable(getter):
+            return getter()
+        return {"active": False, "models": []}
+
     def _write_run(self, run_id: str, record: dict[str, Any]) -> None:
         out_path = self.runs_dir / f"{run_id}.json"
         tmp_path = self.runs_dir / f".{run_id}.tmp"
@@ -291,6 +297,8 @@ class WaluigiHandler(BaseHTTPRequestHandler):
         parsed = urlsplit(self.path)
         if parsed.path == "/status":
             return self.reply(200, self.server.app_state.status_payload())
+        if parsed.path == "/progress":
+            return self.reply(200, self.server.app_state.progress_payload())
         if parsed.path == "/history":
             return self.reply(200, {"history": self.server.app_state.list_history()})
         if parsed.path == "/run":
@@ -329,6 +337,8 @@ class WaluigiHandler(BaseHTTPRequestHandler):
             return self.reply(500, {"error": "Waluigi request failed."})
 
     def log_message(self, fmt, *args):
+        if urlsplit(getattr(self, "path", "")).path == "/progress":
+            return
         logger.info("%s %s", self.address_string(), fmt % args)
 
 

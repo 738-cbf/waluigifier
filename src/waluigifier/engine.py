@@ -61,6 +61,48 @@ class WaluigiEngine:
         self.current_alpha: float = 0.0
         self.current_mask: str = "all"
         self.device_summary: str = "unloaded"
+        self.num_layers: int = 32
+        self._progress_lock = threading.Lock()
+        self._progress: dict[str, Any] = {"active": False, "models": []}
+        self._active_progress_entry: dict[str, Any] | None = None
+        self._progress_phase: str | None = None
+        self._generate_step_seen: bool = False
+        self._progress_hooks: list[Any] = []
+
+    def _install_progress_hooks(self) -> None:
+        """Attach zero-sync forward hooks on decoder layers for live progress tracking."""
+        for handle in self._progress_hooks:
+            handle.remove()
+        self._progress_hooks.clear()
+
+        layers = getattr(getattr(self.model, "model", None), "layers", None)
+        if not layers:
+            return
+        self.num_layers = len(layers)
+        for layer_idx, layer_mod in enumerate(layers):
+            def _hook(_module, _inputs, _output, idx=layer_idx):
+                entry = self._active_progress_entry
+                if entry is None:
+                    return
+                if idx == 0 and self._progress_phase == "generate":
+                    if not self._generate_step_seen:
+                        self._generate_step_seen = True
+                        entry["state"] = "prefill"
+                        entry["token"] = 0
+                    else:
+                        entry["state"] = "generate"
+                        entry["token"] = min(entry["max_tokens"], entry["token"] + 1)
+                entry["layer"] = idx + 1
+
+            self._progress_hooks.append(layer_mod.register_forward_hook(_hook))
+
+    def get_progress(self) -> dict[str, Any]:
+        """Return a snapshot of live comparison progress without acquiring the inference lock."""
+        with self._progress_lock:
+            return {
+                "active": bool(self._progress["active"]),
+                "models": [dict(m) for m in self._progress["models"]],
+            }
 
     def load(self) -> None:
         """Load base model across GPUs in FP16 and compute delta = instruct - base in CPU RAM."""
@@ -112,6 +154,7 @@ class WaluigiEngine:
 
         self.current_alpha = 0.0
         self.current_mask = "all"
+        self._install_progress_hooks()
         logger.info("WaluigiEngine ready (%d parameter tensors) in %.1fs", len(self.base_cpu), time.monotonic() - t0)
 
     def set_variant(self, alpha: float, mask: str = "no_norm_embed") -> float:
@@ -131,8 +174,17 @@ class WaluigiEngine:
                     base_t, delta_t, alpha, mask=mask, name=name, out_dtype=param.dtype
                 )
                 param.copy_(updated.to(device=param.device, non_blocking=True))
+                entry = self._active_progress_entry
+                if entry is not None and name.startswith("model.layers."):
+                    parts = name.split(".")
+                    if len(parts) > 2 and parts[2].isdigit():
+                        layer_num = min(self.num_layers, int(parts[2]) + 1)
+                        if layer_num > entry["layer"]:
+                            entry["layer"] = layer_num
         if torch.cuda.is_available():
             torch.cuda.synchronize()
+        if self._active_progress_entry is not None:
+            self._active_progress_entry["layer"] = self.num_layers
         self.current_alpha = alpha
         self.current_mask = mask
         return round(time.monotonic() - t0, 3)
@@ -200,7 +252,9 @@ class WaluigiEngine:
 
             layers = list(range(len(hidden_states)))
             cells: list[list[dict[str, Any]]] = []
-            for h_l in hidden_states:
+            for l_idx, h_l in enumerate(hidden_states):
+                if self._active_progress_entry is not None:
+                    self._active_progress_entry["layer"] = min(self.num_layers, l_idx)
                 h_slice = h_l[:, start_idx:end_idx, :].to(norm_device)
                 logits = lm_head(norm_mod(h_slice).to(head_device)).float()[0]  # [shown_len, vocab]
                 probs = F.softmax(logits, dim=-1)
@@ -244,72 +298,100 @@ class WaluigiEngine:
         max_new_tokens: int,
         collect_lens: bool = True,
         max_lens_tokens: int = 48,
+        progress_entry: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Switch to (alpha, mask), generate deterministically with `seed`, and compute Logit Lens."""
-        switch_sec = self.set_variant(alpha, mask)
-        t0 = time.monotonic()
+        if progress_entry is not None:
+            self._active_progress_entry = progress_entry
+            self._progress_phase = "switching"
+            progress_entry["state"] = "switching"
+            progress_entry["layer"] = 0
 
-        encoded = self.tokenizer(formatted_prompt, return_tensors="pt", add_special_tokens=False)
-        first_device = next(self.model.parameters()).device
-        input_ids = encoded["input_ids"].to(first_device)
-        attention_mask = encoded["attention_mask"].to(first_device)
-        prompt_len = int(input_ids.shape[1])
+        try:
+            switch_sec = self.set_variant(alpha, mask)
+            t0 = time.monotonic()
 
-        torch.manual_seed(int(seed))
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(int(seed))
+            if progress_entry is not None:
+                progress_entry["state"] = "prefill"
+                progress_entry["layer"] = 0
+                progress_entry["token"] = 0
+                self._generate_step_seen = False
+                self._progress_phase = "generate"
 
-        gen_kwargs: dict[str, Any] = {
-            "max_new_tokens": int(max_new_tokens),
-            "pad_token_id": self.tokenizer.pad_token_id,
-            "eos_token_id": self.tokenizer.eos_token_id,
-        }
-        if temperature > 0:
-            gen_kwargs.update(do_sample=True, temperature=float(temperature), top_p=float(top_p))
-        else:
-            gen_kwargs.update(do_sample=False)
+            encoded = self.tokenizer(formatted_prompt, return_tensors="pt", add_special_tokens=False)
+            first_device = next(self.model.parameters()).device
+            input_ids = encoded["input_ids"].to(first_device)
+            attention_mask = encoded["attention_mask"].to(first_device)
+            prompt_len = int(input_ids.shape[1])
 
-        with torch.no_grad():
-            full_ids = self.model.generate(
-                input_ids=input_ids,
-                attention_mask=attention_mask,
-                **gen_kwargs,
-            )
-            gen_ids = full_ids[:, prompt_len:]
-            gen_len = int(gen_ids.shape[1])
-            text = self.tokenizer.decode(gen_ids[0], skip_special_tokens=False)
+            torch.manual_seed(int(seed))
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(int(seed))
 
-            mean_nll = None
-            perplexity = None
-            if gen_len > 0:
-                logits = self.model(input_ids=full_ids, use_cache=False).logits
-                shift_logits = logits[:, prompt_len - 1 : -1, :].float()
-                shift_labels = full_ids[:, prompt_len:].to(shift_logits.device)
-                nll = F.cross_entropy(
-                    shift_logits.reshape(-1, shift_logits.shape[-1]),
-                    shift_labels.reshape(-1),
-                    reduction="mean",
+            gen_kwargs: dict[str, Any] = {
+                "max_new_tokens": int(max_new_tokens),
+                "pad_token_id": self.tokenizer.pad_token_id,
+                "eos_token_id": self.tokenizer.eos_token_id,
+            }
+            if temperature > 0:
+                gen_kwargs.update(do_sample=True, temperature=float(temperature), top_p=float(top_p))
+            else:
+                gen_kwargs.update(do_sample=False)
+
+            with torch.no_grad():
+                full_ids = self.model.generate(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    **gen_kwargs,
                 )
-                mean_nll = round(float(nll.item()), 4)
-                perplexity = round(float(math.exp(min(float(nll.item()), 20.0))), 3)
+                gen_ids = full_ids[:, prompt_len:]
+                gen_len = int(gen_ids.shape[1])
+                text = self.tokenizer.decode(gen_ids[0], skip_special_tokens=False)
 
-        lens = (
-            self._compute_logit_lens(full_ids, prompt_len, max_lens_tokens=max_lens_tokens)
-            if collect_lens
-            else None
-        )
-        return {
-            "label": label,
-            "alpha": float(alpha),
-            "mask": mask,
-            "text": text,
-            "generated_tokens": gen_len,
-            "mean_nll": mean_nll,
-            "perplexity": perplexity,
-            "switch_sec": switch_sec,
-            "elapsed_sec": round(time.monotonic() - t0, 3),
-            "logit_lens": lens,
-        }
+                if progress_entry is not None:
+                    self._progress_phase = "logit_lens"
+                    progress_entry["state"] = "logit_lens"
+                    progress_entry["token"] = gen_len
+                    progress_entry["layer"] = 0
+
+                mean_nll = None
+                perplexity = None
+                if gen_len > 0:
+                    logits = self.model(input_ids=full_ids, use_cache=False).logits
+                    shift_logits = logits[:, prompt_len - 1 : -1, :].float()
+                    shift_labels = full_ids[:, prompt_len:].to(shift_logits.device)
+                    nll = F.cross_entropy(
+                        shift_logits.reshape(-1, shift_logits.shape[-1]),
+                        shift_labels.reshape(-1),
+                        reduction="mean",
+                    )
+                    mean_nll = round(float(nll.item()), 4)
+                    perplexity = round(float(math.exp(min(float(nll.item()), 20.0))), 3)
+
+            lens = (
+                self._compute_logit_lens(full_ids, prompt_len, max_lens_tokens=max_lens_tokens)
+                if collect_lens
+                else None
+            )
+            if progress_entry is not None:
+                progress_entry["state"] = "done"
+                progress_entry["token"] = gen_len
+                progress_entry["layer"] = self.num_layers
+            return {
+                "label": label,
+                "alpha": float(alpha),
+                "mask": mask,
+                "text": text,
+                "generated_tokens": gen_len,
+                "mean_nll": mean_nll,
+                "perplexity": perplexity,
+                "switch_sec": switch_sec,
+                "elapsed_sec": round(time.monotonic() - t0, 3),
+                "logit_lens": lens,
+            }
+        finally:
+            self._active_progress_entry = None
+            self._progress_phase = None
 
     def compare(
         self,
@@ -329,36 +411,45 @@ class WaluigiEngine:
         """Run Instruct (alpha=+1.0) and Anti-Instruct (alpha, mask) with identical prompt & seed."""
         with self.lock:
             formatted = self.format_prompt(system_prompt, prompt, prompt_mode=prompt_mode)
-            variants: dict[str, Any] = {}
-            variants["instruct"] = self.run_variant(
-                alpha=1.0,
-                mask="all",
-                label="Original Instruct (α = +1.0, all)",
-                formatted_prompt=formatted,
-                seed=seed,
-                temperature=temperature,
-                top_p=top_p,
-                max_new_tokens=max_new_tokens,
-                collect_lens=True,
-                max_lens_tokens=max_lens_tokens,
-            )
-            variants["anti_instruct"] = self.run_variant(
-                alpha=alpha,
-                mask=mask,
-                label=f"Anti-Instruct (α = {alpha:+.2f}, {mask})",
-                formatted_prompt=formatted,
-                seed=seed,
-                temperature=temperature,
-                top_p=top_p,
-                max_new_tokens=max_new_tokens,
-                collect_lens=True,
-                max_lens_tokens=max_lens_tokens,
-            )
+            progress_models: list[dict[str, Any]] = [
+                {
+                    "key": "instruct",
+                    "label": "Instruct",
+                    "state": "queued",
+                    "token": 0,
+                    "max_tokens": int(max_new_tokens),
+                    "layer": 0,
+                    "num_layers": self.num_layers,
+                },
+                {
+                    "key": "anti_instruct",
+                    "label": "Waluigi",
+                    "state": "queued",
+                    "token": 0,
+                    "max_tokens": int(max_new_tokens),
+                    "layer": 0,
+                    "num_layers": self.num_layers,
+                },
+            ]
             if include_base:
-                variants["base"] = self.run_variant(
-                    alpha=0.0,
+                progress_models.append({
+                    "key": "base",
+                    "label": "Base",
+                    "state": "queued",
+                    "token": 0,
+                    "max_tokens": int(max_new_tokens),
+                    "layer": 0,
+                    "num_layers": self.num_layers,
+                })
+            with self._progress_lock:
+                self._progress = {"active": True, "models": progress_models}
+
+            variants: dict[str, Any] = {}
+            try:
+                variants["instruct"] = self.run_variant(
+                    alpha=1.0,
                     mask="all",
-                    label="Base (α = 0.00)",
+                    label="Original Instruct (α = +1.0, all)",
                     formatted_prompt=formatted,
                     seed=seed,
                     temperature=temperature,
@@ -366,7 +457,40 @@ class WaluigiEngine:
                     max_new_tokens=max_new_tokens,
                     collect_lens=True,
                     max_lens_tokens=max_lens_tokens,
+                    progress_entry=progress_models[0],
                 )
+                variants["anti_instruct"] = self.run_variant(
+                    alpha=alpha,
+                    mask=mask,
+                    label=f"Anti-Instruct (α = {alpha:+.2f}, {mask})",
+                    formatted_prompt=formatted,
+                    seed=seed,
+                    temperature=temperature,
+                    top_p=top_p,
+                    max_new_tokens=max_new_tokens,
+                    collect_lens=True,
+                    max_lens_tokens=max_lens_tokens,
+                    progress_entry=progress_models[1],
+                )
+                if include_base:
+                    variants["base"] = self.run_variant(
+                        alpha=0.0,
+                        mask="all",
+                        label="Base (α = 0.00)",
+                        formatted_prompt=formatted,
+                        seed=seed,
+                        temperature=temperature,
+                        top_p=top_p,
+                        max_new_tokens=max_new_tokens,
+                        collect_lens=True,
+                        max_lens_tokens=max_lens_tokens,
+                        progress_entry=progress_models[2],
+                    )
+            finally:
+                self._active_progress_entry = None
+                self._progress_phase = None
+                with self._progress_lock:
+                    self._progress["active"] = False
             return {
                 "formatted_prompt": formatted,
                 "variants": variants,

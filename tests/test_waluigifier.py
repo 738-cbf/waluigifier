@@ -14,7 +14,7 @@ from safetensors.torch import save_file
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from waluigifier.apply_delta import export_checkpoint
-from waluigifier.engine import _build_llama_device_map
+from waluigifier.engine import WaluigiEngine, _build_llama_device_map
 from waluigifier.inspect_delta import compute_diagnostics, render_markdown
 from waluigifier.masks import MASK_PRESETS, apply_delta_tensor, classify_tensor, should_modify_tensor
 from waluigifier.server import WaluigiState, make_server, validate_compare_params
@@ -80,6 +80,9 @@ class FakeEngine:
 
     def load(self):
         pass
+
+    def get_progress(self):
+        return {"active": False, "models": []}
 
     def compare(self, **params):
         lens = {
@@ -186,6 +189,12 @@ class ServerTests(unittest.TestCase):
         code, _ = self._request("/run?id=invalid", token=self.token)
         self.assertEqual(code, 400)
 
+        code, _ = self._request("/progress")
+        self.assertEqual(code, 401)
+        code, progress = self._request("/progress", token=self.token)
+        self.assertEqual(code, 200)
+        self.assertEqual(progress, {"active": False, "models": []})
+
     def test_validate_compare_params_bounds(self):
         with self.assertRaises(ValueError):
             validate_compare_params({"prompt": "hi", "alpha": 9.0})
@@ -254,6 +263,131 @@ class DiagnosticsAndExportTests(unittest.TestCase):
         self.assertEqual(dmap["model.layers.21"], 0)
         self.assertEqual(dmap["model.layers.22"], 1)
         self.assertEqual(dmap["model.layers.31"], 1)
+
+    def test_engine_progress_hooks_and_transitions(self):
+        class TinyLayer(torch.nn.Module):
+            def __init__(self, dim=4):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.ones(dim, dim))
+
+            def forward(self, x):
+                return x
+
+        class TinyInner(torch.nn.Module):
+            def __init__(self, num_layers=4, dim=4):
+                super().__init__()
+                self.layers = torch.nn.ModuleList([TinyLayer(dim) for _ in range(num_layers)])
+                self.norm = torch.nn.LayerNorm(dim)
+
+        class TinyCausalLM(torch.nn.Module):
+            def __init__(self, num_layers=4, vocab=8, dim=4):
+                super().__init__()
+                self.model = TinyInner(num_layers, dim)
+                self.lm_head = torch.nn.Linear(dim, vocab, bias=False)
+
+            def forward(self, input_ids, output_hidden_states=False, use_cache=False):
+                bsz, seq = input_ids.shape
+                h = torch.zeros(bsz, seq, 4)
+                hiddens = [h]
+                for layer in self.model.layers:
+                    h = layer(h)
+                    hiddens.append(h)
+                logits = self.lm_head(self.model.norm(h))
+
+                class Out:
+                    pass
+
+                out = Out()
+                out.logits = logits
+                out.hidden_states = tuple(hiddens) if output_hidden_states else None
+                return out
+
+            def generate(self, input_ids, attention_mask=None, max_new_tokens=3, **_kwargs):
+                cur = input_ids
+                # Prefill pass across all layers
+                self.forward(cur)
+                # Decode passes (1 step per generated token)
+                for step in range(min(2, max_new_tokens)):
+                    next_tok = torch.tensor([[step + 1]])
+                    self.forward(next_tok)
+                    cur = torch.cat([cur, next_tok], dim=1)
+                return cur
+
+        class TinyTokenizer:
+            pad_token_id = 0
+            eos_token_id = 0
+
+            def __call__(self, text, return_tensors="pt", add_special_tokens=False):
+                ids = torch.tensor([[1, 2]])
+                return {"input_ids": ids, "attention_mask": torch.ones_like(ids)}
+
+            def decode(self, ids, **_kwargs):
+                if isinstance(ids, torch.Tensor):
+                    return " ".join(str(int(x)) for x in ids.tolist())
+                return "tok"
+
+            def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True):
+                return messages[-1]["content"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = WaluigiEngine(Path(tmp), Path(tmp))
+            engine.model = TinyCausalLM(num_layers=4)
+            engine.tokenizer = TinyTokenizer()
+            for name, param in engine.model.named_parameters():
+                engine.base_cpu[name] = param.detach().clone()
+                engine.delta_cpu[name] = torch.zeros_like(param)
+            engine._install_progress_hooks()
+            self.assertEqual(engine.num_layers, 4)
+
+            observed = []
+            orig_set_variant = engine.set_variant
+
+            def spy_set_variant(alpha, mask="no_norm_embed"):
+                observed.append(("enter_switch", dict(engine.get_progress()["models"][0])))
+                sec = orig_set_variant(alpha, mask)
+                observed.append(("after_switch", dict(engine.get_progress()["models"][0])))
+                return sec
+
+            engine.set_variant = spy_set_variant
+
+            layer0_hook_seen = []
+
+            def check_last_layer(_m, _in, _out):
+                if engine._active_progress_entry is not None:
+                    snap = engine.get_progress()
+                    observed.append(("last_layer", dict(snap["models"][0])))
+                    layer0_hook_seen.append(snap["active"])
+
+            engine.model.model.layers[-1].register_forward_hook(check_last_layer)
+
+            # Verify get_progress never requires engine.lock (even while lock is held)
+            with engine.lock:
+                self.assertEqual(engine.get_progress(), {"active": False, "models": []})
+
+            res = engine.compare(
+                system_prompt="",
+                prompt="hi",
+                prompt_mode="raw",
+                max_new_tokens=3,
+                alpha=-1.0,
+                mask="no_norm_embed",
+                include_base=True,
+            )
+            self.assertIn("base", res["variants"])
+            self.assertEqual(engine.get_progress()["active"], False)
+            models = engine.get_progress()["models"]
+            self.assertEqual([m["key"] for m in models], ["instruct", "anti_instruct", "base"])
+            self.assertTrue(all(m["state"] == "done" and m["layer"] == 4 and m["token"] == 2 for m in models))
+
+            states_seen = [tag_snap[1]["state"] for tag_snap in observed]
+            self.assertIn("switching", states_seen)
+            self.assertIn("prefill", states_seen)
+            self.assertIn("generate", states_seen)
+            self.assertIn("logit_lens", states_seen)
+
+            gen_tokens = [s["token"] for tag, s in observed if tag == "last_layer" and s["state"] == "generate"]
+            self.assertEqual(gen_tokens, [1, 2])
+            self.assertTrue(all(layer0_hook_seen))
 
 
 if __name__ == "__main__":
