@@ -151,13 +151,37 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(code, 400)
         self.assertIn("Prompt", err["error"])
 
-        code, run = self._request("/compare", token=self.token, body={"prompt": "Hello", "alpha": -0.75, "seed": 7})
+        code, run = self._request(
+            "/compare", token=self.token, body={"prompt": "Hello", "format": "raw", "alpha": -0.75, "seed": 7}
+        )
         self.assertEqual(code, 200)
+        self.assertEqual(run["params"]["prompt_mode"], "raw")
         self.assertEqual(run["variants"]["anti_instruct"]["alpha"], -0.75)
+        self.assertFalse(run["saved"])
+
+        code, saved = self._request(
+            "/save", token=self.token, body={"id": run["id"], "label": "Waluigi raw test"}
+        )
+        self.assertEqual(code, 200)
+        self.assertTrue(saved["saved"])
+        self.assertEqual(saved["label"], "Waluigi raw test")
+        self.assertEqual(saved["saved_runs"][0]["id"], run["id"])
+
+        code, status = self._request("/status", token=self.token)
+        self.assertEqual(code, 200)
+        self.assertTrue(status["ready"])
+        self.assertEqual(status["saved_runs"][0]["label"], "Waluigi raw test")
 
         code, fetched = self._request(f"/run?id={run['id']}", token=self.token)
         self.assertEqual(code, 200)
         self.assertEqual(fetched["id"], run["id"])
+        self.assertTrue(fetched["saved"])
+        self.assertEqual(fetched["label"], "Waluigi raw test")
+
+        code, _ = self._request("/save", token=self.token, body={"id": "bad", "label": "x"})
+        self.assertEqual(code, 400)
+        code, _ = self._request("/save", token=self.token, body={"id": "0" * 32, "label": "x"})
+        self.assertEqual(code, 404)
 
         code, _ = self._request("/run?id=invalid", token=self.token)
         self.assertEqual(code, 400)

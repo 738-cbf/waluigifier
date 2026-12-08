@@ -53,7 +53,7 @@ def validate_compare_params(body: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 16000:
         raise ValueError("Prompt must be a non-empty string up to 16000 characters.")
 
-    prompt_mode = body.get("prompt_mode", DEFAULTS["prompt_mode"])
+    prompt_mode = body.get("prompt_mode") or body.get("format") or DEFAULTS["prompt_mode"]
     if prompt_mode not in ("chat", "raw"):
         raise ValueError("Prompt mode must be 'chat' or 'raw'.")
 
@@ -83,8 +83,8 @@ def validate_compare_params(body: dict[str, Any]) -> dict[str, Any]:
         max_lens_tokens = int(body.get("max_lens_tokens", DEFAULTS["max_lens_tokens"]))
     except (TypeError, ValueError) as exc:
         raise ValueError("Token limits must be integers.") from exc
-    if not (1 <= max_new_tokens <= 256):
-        raise ValueError("Max new tokens must be between 1 and 256.")
+    if not (1 <= max_new_tokens <= 512):
+        raise ValueError("Max new tokens must be between 1 and 512.")
     if not (8 <= max_lens_tokens <= 96):
         raise ValueError("Max logit lens tokens must be between 8 and 96.")
 
@@ -144,25 +144,53 @@ class WaluigiState:
         except (OSError, ValueError):
             return None
 
+    @staticmethod
+    def _summary(rec: dict[str, Any]) -> dict[str, Any]:
+        params = rec.get("params", {})
+        prompt_text = params.get("prompt", "")
+        preview = (prompt_text[:80] + "…") if len(prompt_text) > 80 else prompt_text
+        created = rec.get("created_at")
+        prompt_mode = params.get("prompt_mode")
+        return {
+            "id": rec["id"],
+            "created_at": created,
+            "created": created,
+            "saved": bool(rec.get("saved", False)),
+            "saved_at": rec.get("saved_at"),
+            "label": rec.get("label", ""),
+            "alpha": params.get("alpha"),
+            "mask": params.get("mask"),
+            "prompt_mode": prompt_mode,
+            "format": prompt_mode,
+            "seed": params.get("seed"),
+            "prompt_preview": preview,
+            "prompt": preview,
+        }
+
     def list_history(self, limit: int = 30) -> list[dict[str, Any]]:
         items = []
         files = sorted(self.runs_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
         for path in files[:limit]:
             try:
                 rec = json.loads(path.read_text(encoding="utf-8"))
-                params = rec.get("params", {})
-                prompt_text = params.get("prompt", "")
-                items.append({
-                    "id": rec["id"],
-                    "created_at": rec.get("created_at"),
-                    "alpha": params.get("alpha"),
-                    "mask": params.get("mask"),
-                    "prompt_mode": params.get("prompt_mode"),
-                    "seed": params.get("seed"),
-                    "prompt_preview": (prompt_text[:80] + "…") if len(prompt_text) > 80 else prompt_text,
-                })
+                items.append(self._summary(rec))
             except (OSError, ValueError, KeyError):
                 continue
+        return items
+
+    def list_saved(self, limit: int = 100) -> list[dict[str, Any]]:
+        items = []
+        files = sorted(self.runs_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for path in files:
+            try:
+                rec = json.loads(path.read_text(encoding="utf-8"))
+                if rec.get("saved"):
+                    items.append(self._summary(rec))
+                    if len(items) >= limit:
+                        break
+            except (OSError, ValueError, KeyError):
+                continue
+        items.sort(key=lambda r: r.get("saved_at") or r.get("created_at") or "", reverse=True)
         return items
 
     def get_run(self, identifier: str) -> dict[str, Any]:
@@ -176,6 +204,8 @@ class WaluigiState:
     def status_payload(self) -> dict[str, Any]:
         return {
             "state": self.state,
+            "ready": self.state == "ready",
+            "model": "Llama-3.1-8B",
             "error": self.error,
             "device_map": getattr(self.engine, "device_summary", "unloaded"),
             "current_alpha": getattr(self.engine, "current_alpha", 0.0),
@@ -185,9 +215,16 @@ class WaluigiState:
                 for k, v in MASK_PRESETS.items()
             ],
             "defaults": DEFAULTS,
+            "saved_runs": self.list_saved(),
             "history": self.list_history(),
             "delta_summary": self._delta_summary(),
         }
+
+    def _write_run(self, run_id: str, record: dict[str, Any]) -> None:
+        out_path = self.runs_dir / f"{run_id}.json"
+        tmp_path = self.runs_dir / f".{run_id}.tmp"
+        tmp_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+        tmp_path.replace(out_path)
 
     def run_compare(self, body: dict[str, Any]) -> dict[str, Any]:
         if self.state == "loading":
@@ -200,14 +237,38 @@ class WaluigiState:
         record = {
             "id": run_id,
             "created_at": datetime.now(timezone.utc).isoformat(),
+            "saved": False,
+            "label": "",
             "params": params,
             **result,
         }
-        out_path = self.runs_dir / f"{run_id}.json"
-        tmp_path = self.runs_dir / f".{run_id}.tmp"
-        tmp_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
-        tmp_path.replace(out_path)
+        self._write_run(run_id, record)
         return record
+
+    def save_run(self, body: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(body, dict):
+            raise ValueError("Expected a JSON object.")
+        identifier = body.get("id", "")
+        if not isinstance(identifier, str) or not RUN_ID_RE.fullmatch(identifier):
+            raise ValueError("Invalid run identifier.")
+        label = body.get("label", "")
+        if not isinstance(label, str):
+            raise ValueError("Label must be a string.")
+        label = label.strip()
+        if len(label) > 120:
+            raise ValueError("Label must be 120 characters or fewer.")
+        record = self.get_run(identifier)
+        record["saved"] = True
+        record["label"] = label
+        record["saved_at"] = datetime.now(timezone.utc).isoformat()
+        self._write_run(identifier, record)
+        return {
+            "id": identifier,
+            "saved": True,
+            "label": label,
+            "saved_runs": self.list_saved(),
+            "history": self.list_history(),
+        }
 
 
 class WaluigiHandler(BaseHTTPRequestHandler):
@@ -245,22 +306,27 @@ class WaluigiHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return self.reply(401, {"error": "Unauthorized"})
-        if urlsplit(self.path).path != "/compare":
+        parsed_path = urlsplit(self.path).path
+        if parsed_path not in ("/compare", "/save"):
             return self.reply(404, {"error": "Not found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not (0 < length <= 131072):
                 return self.reply(413, {"error": "Invalid request size."})
             body = json.loads(self.rfile.read(length))
+            if parsed_path == "/save":
+                return self.reply(200, self.server.app_state.save_run(body))
             record = self.server.app_state.run_compare(body)
             return self.reply(200, record)
         except ValueError as exc:
             return self.reply(400, {"error": str(exc)})
+        except FileNotFoundError as exc:
+            return self.reply(404, {"error": str(exc)})
         except RuntimeError as exc:
             return self.reply(409, {"error": str(exc)})
         except Exception:
-            logger.exception("Comparison request failed")
-            return self.reply(500, {"error": "Waluigi comparison failed."})
+            logger.exception("Waluigi POST %s failed", parsed_path)
+            return self.reply(500, {"error": "Waluigi request failed."})
 
     def log_message(self, fmt, *args):
         logger.info("%s %s", self.address_string(), fmt % args)
