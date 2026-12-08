@@ -36,7 +36,8 @@ class WaluigiEngine:
     ):
         self.base_dir = Path(base_dir)
         self.instruct_dir = Path(instruct_dir)
-        self.max_memory = max_memory or {0: "13GiB", 1: "5GiB", "cpu": "16GiB"}
+        # 8.03B params in fp16 (~15.0 GiB) fits completely across 5070 Ti (16 GiB) + 1660 SUPER (6 GiB).
+        self.max_memory = max_memory or {0: "14GiB", 1: "5GiB"}
         self.lock = threading.Lock()
         self.model = None
         self.tokenizer = None
@@ -49,6 +50,12 @@ class WaluigiEngine:
     def load(self) -> None:
         """Load base model across GPUs in FP16 and compute delta = instruct - base in CPU RAM."""
         t0 = time.monotonic()
+        if torch.cuda.is_available():
+            # GTX 1660 SUPER (Turing sm_75) does not support FlashAttention; use mem-efficient/math SDPA.
+            torch.backends.cuda.enable_flash_sdp(False)
+            torch.backends.cuda.enable_mem_efficient_sdp(True)
+            torch.backends.cuda.enable_math_sdp(True)
+
         logger.info("Loading tokenizer from %s", self.instruct_dir)
         self.tokenizer = AutoTokenizer.from_pretrained(str(self.instruct_dir))
         if self.tokenizer.pad_token_id is None:
@@ -63,6 +70,9 @@ class WaluigiEngine:
             low_cpu_mem_usage=True,
         )
         self.model.eval()
+        meta_params = [n for n, p in self.model.named_parameters() if p.device.type == "meta"]
+        if meta_params:
+            raise RuntimeError(f"Unexpected meta/offloaded parameters: {meta_params[:5]}")
 
         devs = sorted({str(p.device) for p in self.model.parameters()})
         self.device_summary = ", ".join(devs)
