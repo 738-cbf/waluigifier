@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.safetensors
+*.gguf
+*.bin
+*.pt
+models/
+outputs/
+results/
+.env
