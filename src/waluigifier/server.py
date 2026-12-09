@@ -38,7 +38,7 @@ DEFAULTS = {
     "alpha": -1.0,
     "mask": "no_norm_embed",
     "include_base": False,
-    "max_lens_tokens": 48,
+    "max_lens_tokens": None,
 }
 
 
@@ -80,13 +80,23 @@ def validate_compare_params(body: dict[str, Any]) -> dict[str, Any]:
 
     try:
         max_new_tokens = int(body.get("max_new_tokens", DEFAULTS["max_new_tokens"]))
-        max_lens_tokens = int(body.get("max_lens_tokens", DEFAULTS["max_lens_tokens"]))
     except (TypeError, ValueError) as exc:
         raise ValueError("Token limits must be integers.") from exc
     if not (1 <= max_new_tokens <= 512):
         raise ValueError("Max new tokens must be between 1 and 512.")
-    if not (8 <= max_lens_tokens <= 96):
-        raise ValueError("Max logit lens tokens must be between 8 and 96.")
+
+    raw_lens = body.get("max_lens_tokens", DEFAULTS["max_lens_tokens"])
+    if raw_lens is None or raw_lens == "":
+        max_lens_tokens: int | None = None
+    else:
+        try:
+            max_lens_tokens = int(raw_lens)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Token limits must be integers.") from exc
+        if max_lens_tokens == 0:
+            max_lens_tokens = None
+        elif not (8 <= max_lens_tokens <= 600):
+            raise ValueError("Max logit lens tokens must be 0 (full) or between 8 and 600.")
 
     mask = body.get("mask", DEFAULTS["mask"])
     if mask not in MASK_PRESETS:

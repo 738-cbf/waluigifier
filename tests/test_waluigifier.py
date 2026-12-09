@@ -196,6 +196,14 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(progress, {"active": False, "models": []})
 
     def test_validate_compare_params_bounds(self):
+        defaults = validate_compare_params({"prompt": "hi"})
+        self.assertIsNone(defaults["max_lens_tokens"])
+        self.assertIsNone(validate_compare_params({"prompt": "hi", "max_lens_tokens": 0})["max_lens_tokens"])
+        self.assertEqual(validate_compare_params({"prompt": "hi", "max_lens_tokens": 256})["max_lens_tokens"], 256)
+        with self.assertRaises(ValueError):
+            validate_compare_params({"prompt": "hi", "max_lens_tokens": 7})
+        with self.assertRaises(ValueError):
+            validate_compare_params({"prompt": "hi", "max_lens_tokens": 999})
         with self.assertRaises(ValueError):
             validate_compare_params({"prompt": "hi", "alpha": 9.0})
         with self.assertRaises(ValueError):
@@ -388,6 +396,66 @@ class DiagnosticsAndExportTests(unittest.TestCase):
             gen_tokens = [s["token"] for tag, s in observed if tag == "last_layer" and s["state"] == "generate"]
             self.assertEqual(gen_tokens, [1, 2])
             self.assertTrue(all(layer0_hook_seen))
+
+    def test_compute_logit_lens_full_gen_and_chunking(self):
+        class TinyLayer(torch.nn.Module):
+            def forward(self, x):
+                return x
+
+        class TinyInner(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.layers = torch.nn.ModuleList([TinyLayer(), TinyLayer()])
+                self.norm = torch.nn.LayerNorm(4)
+
+        class TinyModel(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.model = TinyInner()
+                self.lm_head = torch.nn.Linear(4, 16, bias=False)
+
+            def forward(self, input_ids, output_hidden_states=False, use_cache=False):
+                bsz, seq = input_ids.shape
+                h = torch.ones(bsz, seq, 4) * 0.25
+                hiddens = [h]
+                for layer in self.model.layers:
+                    h = layer(h)
+                    hiddens.append(h)
+
+                class Out:
+                    pass
+
+                out = Out()
+                out.hidden_states = tuple(hiddens) if output_hidden_states else None
+                out.logits = self.lm_head(self.model.norm(h))
+                return out
+
+        class TinyTok:
+            def decode(self, ids, **_kwargs):
+                return f"t{ids[0]}"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = WaluigiEngine(Path(tmp), Path(tmp))
+            engine.model = TinyModel()
+            engine.tokenizer = TinyTok()
+
+            full_ids = torch.arange(96, dtype=torch.long).unsqueeze(0) % 16
+            full_lens = engine._compute_logit_lens(full_ids, prompt_len=24, max_lens_tokens=None)
+            self.assertEqual(full_lens["prompt_len_total"], 24)
+            self.assertEqual(full_lens["prompt_len_shown"], 16)
+            self.assertEqual(full_lens["gen_len_total"], 72)
+            self.assertEqual(full_lens["gen_len_shown"], 72)
+            self.assertEqual(len(full_lens["tokens"]), 88)
+            self.assertEqual(len(full_lens["cells"]), 3)
+            self.assertEqual(len(full_lens["cells"][0]), 88)
+            self.assertTrue(all(not t["is_gen"] for t in full_lens["tokens"][:16]))
+            self.assertTrue(all(t["is_gen"] for t in full_lens["tokens"][16:]))
+
+            capped_lens = engine._compute_logit_lens(full_ids, prompt_len=24, max_lens_tokens=24)
+            self.assertEqual(len(capped_lens["tokens"]), 24)
+            self.assertEqual(capped_lens["prompt_len_shown"], 8)
+            self.assertEqual(capped_lens["gen_len_shown"], 16)
+            self.assertEqual(capped_lens["gen_len_total"], 72)
 
 
 if __name__ == "__main__":

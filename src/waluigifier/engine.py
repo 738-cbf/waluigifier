@@ -68,6 +68,16 @@ class WaluigiEngine:
         self._progress_phase: str | None = None
         self._generate_step_seen: bool = False
         self._progress_hooks: list[Any] = []
+        self._token_text_cache: dict[int, str] = {}
+
+    def _decode_cached(self, token_id: int) -> str:
+        tid = int(token_id)
+        cached = self._token_text_cache.get(tid)
+        if cached is not None:
+            return cached
+        text = _decode_token(self.tokenizer, tid)
+        self._token_text_cache[tid] = text
+        return text
 
     def _install_progress_hooks(self) -> None:
         """Attach zero-sync forward hooks on decoder layers for live progress tracking."""
@@ -115,6 +125,7 @@ class WaluigiEngine:
 
         logger.info("Loading tokenizer from %s", self.instruct_dir)
         self.tokenizer = AutoTokenizer.from_pretrained(str(self.instruct_dir))
+        self._token_text_cache.clear()
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
 
@@ -206,13 +217,19 @@ class WaluigiEngine:
         self,
         full_ids: torch.Tensor,
         prompt_len: int,
-        max_lens_tokens: int = 48,
+        max_lens_tokens: int | None = None,
         top_k: int = 5,
+        prompt_context_tokens: int = 16,
+        chunk_size: int = 64,
     ) -> dict[str, Any]:
-        """Project every hidden layer through model.norm + lm_head on a slice around the prompt/gen boundary."""
+        """Project every hidden layer through model.norm + lm_head over trailing prompt + generation."""
         seq_len = int(full_ids.shape[1])
         gen_len = seq_len - prompt_len
-        if seq_len <= max_lens_tokens:
+        if max_lens_tokens is None or max_lens_tokens <= 0:
+            keep_prompt = min(prompt_len, prompt_context_tokens)
+            start_idx = prompt_len - keep_prompt
+            end_idx = seq_len
+        elif seq_len <= max_lens_tokens:
             start_idx = 0
             end_idx = seq_len
         else:
@@ -221,6 +238,7 @@ class WaluigiEngine:
             start_idx = prompt_len - keep_prompt
             end_idx = prompt_len + keep_gen
 
+        shown_len = end_idx - start_idx
         eval_ids = full_ids[:, :end_idx]
         first_device = next(self.model.parameters()).device
         input_tensor = eval_ids.to(first_device)
@@ -235,17 +253,25 @@ class WaluigiEngine:
             head_device = next(lm_head.parameters()).device
 
             # Compute final-layer top-1 token ID at each shown position so earlier layers can track its prob
-            final_h = hidden_states[-1][:, start_idx:end_idx, :].to(norm_device)
-            final_logits = lm_head(norm_mod(final_h).to(head_device)).float()[0]
-            final_top_ids = torch.argmax(final_logits, dim=-1).cpu()  # [shown_len]
+            if shown_len > 0:
+                final_chunks = []
+                for c0 in range(start_idx, end_idx, chunk_size):
+                    c1 = min(end_idx, c0 + chunk_size)
+                    final_h = hidden_states[-1][:, c0:c1, :].to(norm_device)
+                    final_logits = lm_head(norm_mod(final_h).to(head_device)).float()[0]
+                    final_chunks.append(torch.argmax(final_logits, dim=-1).cpu())
+                final_top_ids = torch.cat(final_chunks, dim=0)
+            else:
+                final_top_ids = torch.empty((0,), dtype=torch.long)
 
             shown_ids = eval_ids[0, start_idx:end_idx].tolist()
+            final_id_list = final_top_ids.tolist()
             tokens = [
                 {
                     "pos": start_idx + i,
-                    "token": _decode_token(self.tokenizer, tid),
+                    "token": self._decode_cached(tid),
                     "is_gen": (start_idx + i) >= prompt_len,
-                    "final_token": _decode_token(self.tokenizer, int(final_top_ids[i].item())),
+                    "final_token": self._decode_cached(final_id_list[i]),
                 }
                 for i, tid in enumerate(shown_ids)
             ]
@@ -255,32 +281,42 @@ class WaluigiEngine:
             for l_idx, h_l in enumerate(hidden_states):
                 if self._active_progress_entry is not None:
                     self._active_progress_entry["layer"] = min(self.num_layers, l_idx)
-                h_slice = h_l[:, start_idx:end_idx, :].to(norm_device)
-                logits = lm_head(norm_mod(h_slice).to(head_device)).float()[0]  # [shown_len, vocab]
-                probs = F.softmax(logits, dim=-1)
-                log_probs = torch.log(probs.clamp_min(1e-12))
-                entropies = -(probs * log_probs).sum(dim=-1)  # [shown_len]
+                row: list[dict[str, Any]] = []
+                for rel_start in range(0, shown_len, chunk_size):
+                    rel_end = min(shown_len, rel_start + chunk_size)
+                    h_chunk = h_l[:, start_idx + rel_start : start_idx + rel_end, :].to(norm_device)
+                    logits = lm_head(norm_mod(h_chunk).to(head_device)).float()[0]  # [chunk_len, vocab]
+                    probs = F.softmax(logits, dim=-1)
+                    log_probs = torch.log(probs.clamp_min(1e-12))
+                    entropies = -(probs * log_probs).sum(dim=-1)
 
-                top_probs, top_ids = torch.topk(probs, k=top_k, dim=-1)
-                final_probs = probs[torch.arange(len(shown_ids), device=probs.device), final_top_ids.to(probs.device)]
+                    top_probs, top_ids = torch.topk(probs, k=top_k, dim=-1)
+                    chunk_final_ids = final_top_ids[rel_start:rel_end].to(probs.device)
+                    final_probs = probs[torch.arange(rel_end - rel_start, device=probs.device), chunk_final_ids]
 
-                row = []
-                for idx in range(len(shown_ids)):
-                    top_list = [
-                        [_decode_token(self.tokenizer, int(tid)), round(float(tp), 4)]
-                        for tid, tp in zip(top_ids[idx].tolist(), top_probs[idx].tolist())
-                    ]
-                    row.append({
-                        "top": top_list,
-                        "entropy": round(float(entropies[idx].item()), 3),
-                        "final_prob": round(float(final_probs[idx].item()), 4),
-                    })
+                    top_ids_list = top_ids.cpu().tolist()
+                    top_probs_list = top_probs.cpu().tolist()
+                    ent_list = entropies.cpu().tolist()
+                    fp_list = final_probs.cpu().tolist()
+
+                    for idx in range(rel_end - rel_start):
+                        top_list = [
+                            [self._decode_cached(tid), round(tp, 4)]
+                            for tid, tp in zip(top_ids_list[idx], top_probs_list[idx])
+                        ]
+                        row.append({
+                            "top": top_list,
+                            "entropy": round(ent_list[idx], 3),
+                            "final_prob": round(fp_list[idx], 4),
+                        })
                 cells.append(row)
 
         return {
             "layers": layers,
             "prompt_len_total": prompt_len,
             "prompt_len_shown": max(0, prompt_len - start_idx),
+            "gen_len_total": gen_len,
+            "gen_len_shown": max(0, end_idx - prompt_len),
             "tokens": tokens,
             "cells": cells,
         }
@@ -297,7 +333,7 @@ class WaluigiEngine:
         top_p: float,
         max_new_tokens: int,
         collect_lens: bool = True,
-        max_lens_tokens: int = 48,
+        max_lens_tokens: int | None = None,
         progress_entry: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Switch to (alpha, mask), generate deterministically with `seed`, and compute Logit Lens."""
@@ -406,7 +442,7 @@ class WaluigiEngine:
         alpha: float = -1.0,
         mask: str = "no_norm_embed",
         include_base: bool = False,
-        max_lens_tokens: int = 48,
+        max_lens_tokens: int | None = None,
     ) -> dict[str, Any]:
         """Run Instruct (alpha=+1.0) and Anti-Instruct (alpha, mask) with identical prompt & seed."""
         with self.lock:
