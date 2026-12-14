@@ -10,11 +10,11 @@ Inspired by the [Waluigi Effect](https://www.lesswrong.com/posts/D7PumeYTDPfBTp3
 
 - `src/waluigifier/masks.py`: Tensor classification (`embed`, `lm_head`, `norm`, `attn`, `mlp`) and mask presets (`no_norm_embed`, `all`, `norm_preserved`, `attn_only`, `mlp_only`).
 - `src/waluigifier/inspect_delta.py`: Shard-by-shard FP32 diff diagnostics (per-tensor/layer Frobenius norms, relative shifts, cosine similarity, and top-shifted token rows in `embed_tokens` / `lm_head`).
-- `src/waluigifier/engine.py`: In-memory PyTorch engine splitting FP16 weights across `RTX 5070 Ti` + `GTX 1660 SUPER` with CPU-pinned $\Delta W$ for ~2s in-place $\alpha$/mask switching and 32-layer Logit Lens extraction (`unembed(norm(h_l))`).
+- `src/waluigifier/engine.py`: In-memory PyTorch engine splitting FP16 weights across GPUs with CPU-pinned $\Delta W$ for ~2s in-place $\alpha$/mask switching and 32-layer Logit Lens extraction (`unembed(norm(h_l))`).
 - `src/waluigifier/sweep.py`: Automated $\alpha \times \text{mask}$ calibration sweep tracking passage perplexity and probe completions (`configs/probes.json`).
 - `src/waluigifier/apply_delta.py`: Materializes $W(\alpha)$ to safetensors and optionally exports `Q8_0` GGUF via `llama.cpp`.
 - `src/waluigifier/logit_diff.py`: Negative Logit Diff Amplification baseline in logit space.
-- `src/waluigifier/server.py`: Authenticated HTTP backend on `redchile` (`:8083`) powering `https://oblique.quarkhwsolutions.com/waluigi`.
+- `src/waluigifier/server.py`: Authenticated HTTP backend on a server (`:8083`) powering the web UI.
 
 ## Running Tests
 
